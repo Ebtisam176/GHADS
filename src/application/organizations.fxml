@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/8.0.171"
+            xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="controller.OrganizationController"
+            stylesheets="@/css/style.css"
+            prefWidth="700" prefHeight="450">
+
+    <children>
+
+      
+        <Label text="Organizations Management"
+               layoutX="220" layoutY="10"
+               style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+        
+        <TableView fx:id="tblOrganizations"
+                   layoutX="20" layoutY="60"
+                   prefWidth="450" prefHeight="350">
+
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                <TableColumn fx:id="colName" text="Name" prefWidth="120"/>
+                <TableColumn fx:id="colType" text="Type" prefWidth="120"/>
+                <TableColumn fx:id="colContact" text="Contact Info" prefWidth="160"/>
+            </columns>
+        </TableView>
+
+       
+        <VBox layoutX="490" layoutY="60" spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <children>
+                <Label text="Name"/>
+                <TextField fx:id="txtName" promptText="Organization Name"/>
+                <Label text="Type"/>
+                <TextField fx:id="txtType" promptText="NGO / Govt / Other"/>
+                <Label text="Contact Info"/>
+                <TextField fx:id="txtContactInfo" promptText="Email or Phone"/>
+                <HBox spacing="10">
+                    <children>
+                        <Button text="Add"   styleClass="add-btn" onAction="#addOrganization"/>
+                        <Button text="Update"  styleClass="update-btn" onAction="#updateOrganization"/>
+                    </children>
+                </HBox>
+                <HBox spacing="10">
+                    <children>
+                        <Button text="Delete"   styleClass="delete-btn" onAction="#deleteOrganization"/>
+                        <Button text="Reset"    styleClass="reset-btn" onAction="#resetForm"/>
+                        <Button text="Refresh" styleClass="refresh-btn"  onAction="#refreshTable"/>
+                        <Button text="Back"
+        layoutX="20"
+        layoutY="15"
+        prefWidth="80"
+        styleClass="reset-btn"
+        onAction="#goBack"/>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+
+    </children>
+
+</AnchorPane>

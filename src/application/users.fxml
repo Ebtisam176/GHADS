@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/8.0.171"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.UserController"
+            stylesheets="@/css/style.css"
+            prefWidth="800" prefHeight="500">
+
+    <children>
+
+        <!-- Title -->
+        <Label text="Users Management"
+               layoutX="250" layoutY="10"
+               style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+        <!-- TableView -->
+        <TableView fx:id="tblUsers"
+                   layoutX="20" layoutY="60"
+                   prefWidth="500" prefHeight="400">
+
+            <columns>
+                <TableColumn fx:id="colId" text="User ID" prefWidth="50"/>
+                <TableColumn fx:id="colUsername" text="Username" prefWidth="100"/>
+                <TableColumn fx:id="colFullName" text="Full Name" prefWidth="120"/>
+                <TableColumn fx:id="colEmail" text="Email" prefWidth="120"/>
+                <TableColumn fx:id="colRole" text="Role" prefWidth="70"/>
+                <TableColumn fx:id="colOrg" text="Organization" prefWidth="90"/>
+            </columns>
+        </TableView>
+
+        <!-- Form & Buttons -->
+        <VBox layoutX="540" layoutY="60" spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <children>
+                <Label text="Username"/>
+                <TextField fx:id="txtUsername" promptText="Username"/>
+                <Label text="Password"/>
+                <PasswordField fx:id="txtPassword" promptText="Password"/>
+                <Label text="Full Name"/>
+                <TextField fx:id="txtFullName" promptText="Full Name"/>
+                <Label text="Email"/>
+                <TextField fx:id="txtEmail" promptText="Email"/>
+                <Label text="Role"/>
+                <ComboBox fx:id="comboRole" promptText="Select Role"/>
+                <Label text="Organization"/>
+                <ComboBox fx:id="comboOrg" promptText="Select Organization"/>
+                
+                <HBox spacing="10">
+                    <children>
+                        <Button text="Add" styleClass="add-btn" onAction="#addUser"/>
+                        <Button text="Update" styleClass="update-btn" onAction="#updateUser"/>
+                    </children>
+                </HBox>
+                <HBox spacing="10">
+                    <children>
+                        <Button text="Delete" styleClass="delete-btn" onAction="#deleteUser"/>
+                        <Button text="Reset" styleClass="reset-btn" onAction="#resetForm"/>
+                        <Button text="Refresh" styleClass="refresh-btn" onAction="#loadUsers"/>
+                        <Button text="Back"
+        layoutX="20"
+        layoutY="15"
+        prefWidth="80"
+        styleClass="reset-btn"
+        onAction="#goBack"/>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+
+    </children>
+</AnchorPane>

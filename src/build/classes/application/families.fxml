@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/8.0.171"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.FamilyController"
+            stylesheets="@/css/style.css"
+            prefWidth="950" prefHeight="550">
+
+    <children>
+
+        <Label text="Families Management"
+               layoutX="330" layoutY="10"
+               styleClass="title"/>
+
+        <TableView fx:id="tblFamilies"
+                   layoutX="20" layoutY="60"
+                   prefWidth="620" prefHeight="450">
+
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="45"/>
+                <TableColumn fx:id="colName" text="Household" prefWidth="120"/>
+                <TableColumn fx:id="colPhone" text="Phone" prefWidth="90"/>
+                <TableColumn fx:id="colLocation" text="Location" prefWidth="100"/>
+                <TableColumn fx:id="colSize" text="Size" prefWidth="50"/>
+                <TableColumn fx:id="colNationalId" text="National ID" prefWidth="100"/>
+                <TableColumn fx:id="colLevel" text="Level" prefWidth="80"/>
+            </columns>
+        </TableView>
+
+        <VBox layoutX="665" layoutY="55" spacing="8">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <children>
+                <Label text="Household Name"/>
+                <TextField fx:id="txtHouseholdName" promptText="Household Name"/>
+
+                <Label text="Phone"/>
+                <TextField fx:id="txtPhone" promptText="Phone"/>
+
+                <Label text="Location"/>
+                <TextField fx:id="txtLocation" promptText="Location"/>
+
+                <Label text="Family Size"/>
+                <TextField fx:id="txtFamilySize" promptText="Family Size"/>
+
+                <Label text="National ID"/>
+                <TextField fx:id="txtNationalId" promptText="National ID"/>
+
+                <Label text="Vulnerability Level"/>
+                <ComboBox fx:id="comboLevel" promptText="Select Level"/>
+
+                <Label text="Registration Date"/>
+                <DatePicker fx:id="dateRegistration"/>
+
+                <HBox spacing="10">
+                    <children>
+                        <Button text="Add" styleClass="add-btn" onAction="#addFamily"/>
+                        <Button text="Update" styleClass="update-btn" onAction="#updateFamily"/>
+                    </children>
+                </HBox>
+
+                <HBox spacing="10">
+                    <children>
+                        <Button text="Delete" styleClass="delete-btn" onAction="#deleteFamily"/>
+                        <Button text="Reset" styleClass="reset-btn" onAction="#resetForm"/>
+                        <Button text="Refresh" styleClass="refresh-btn" onAction="#loadFamilies"/>
+                        <Button text="Back"
+        layoutX="20"
+        layoutY="15"
+        prefWidth="80"
+        styleClass="reset-btn"
+        onAction="#goBack"/>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+
+    </children>
+</AnchorPane>

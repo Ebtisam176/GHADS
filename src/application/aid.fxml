@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/8.0.171"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.AidController"
+            stylesheets="@/css/style.css"
+            prefWidth="900" prefHeight="500">
+
+    <children>
+
+        <Label text="Aid Distribution Management"
+               layoutX="250" layoutY="10"
+               styleClass="title"/>
+
+        <TableView fx:id="tblAid"
+                   layoutX="20" layoutY="60"
+                   prefWidth="550" prefHeight="420">
+
+            <columns>
+                   <TableColumn fx:id="colAidId" text="ID"/>
+                   <TableColumn fx:id="colFamily" text="Family ID"/>
+<TableColumn fx:id="colOrg" text="Org ID"/>
+<TableColumn fx:id="colCoordinator" text="User ID"/>
+<TableColumn fx:id="colDate" text="Date"/>
+<TableColumn fx:id="colAidType" text="Aid Type"/>
+            </columns>
+        </TableView>
+
+        <VBox layoutX="580" layoutY="60" spacing="8">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <children>
+                <Label text="Family"/>
+                <ComboBox fx:id="comboFamily" promptText="Select Family"/>
+
+                <Label text="Aid Type"/>
+                <ComboBox fx:id="comboAidType" promptText="Select Aid Type"/>
+
+             
+
+                <Label text="Date"/>
+                <DatePicker fx:id="dateAid" />
+
+                <HBox spacing="10">
+                    <children>
+                        <Button text="Add" styleClass="add-btn" onAction="#addAid"/>
+                        <Button text="Delete" styleClass="delete-btn" onAction="#deleteAid"/>
+                    </children>
+                </HBox>
+                <HBox spacing="10">
+                    <children>
+                        <Button text="Reset" styleClass="reset-btn" onAction="#resetForm"/>
+                        <Button text="Refresh" styleClass="refresh-btn" onAction="#loadAid"/>
+                        <Button text="Back"
+        layoutX="20"
+        layoutY="15"
+        prefWidth="80"
+        styleClass="reset-btn"
+        onAction="#goBack"/>
+                    </children>
+                    
+                </HBox>
+            </children>
+        </VBox>
+
+    </children>
+</AnchorPane>

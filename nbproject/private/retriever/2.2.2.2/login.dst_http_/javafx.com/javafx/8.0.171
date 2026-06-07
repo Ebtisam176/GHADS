@@ -1,0 +1,89 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>[Fadi NeT]</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+	<meta content='width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=0' name='viewport' />
+	<link rel="stylesheet" href="flat-design.css">
+	<link rel="stylesheet" href="icon/css/fontello.css">
+	<link rel="stylesheet" href="speda/speda.css">
+	<script language="javascript" type="text/javascript">
+function removeSpaces(string) {
+ return string.split(' ').join('');
+}
+</script>
+</head>
+<body>
+
+ <div class="container">
+ <input type="checkbox" id="navigation">
+      <label for="navigation">
+      <div class="menu-button"><div class="line"></div><div class="line"></div><div class="line"></div></div>
+      </label>
+      <div class="back-black"></div>
+  <div class="side-nav">
+   <div class="nav-logo"><img src="img/yasarlogo.png"></div>
+      <ul>
+      <li>الصفحة الرئيسية</li>
+      <a href="prices.html"><li>لائحة الاسعار</li></a>
+      <li onclick="document.getElementById('alert-location').style.display = ('block')">نقاط البيع</li>
+      <li onclick="document.getElementById('alert-phone').style.display = ('block')">للتواصل معنا</li>
+    </ul>
+  </div>
+     <div class="animate-section">
+     <div class="top-nav">
+    <ul>
+      <li>الصفحة الرئيسية</li>
+      <a href="prices.html"><li>لائحة الاسعار</li></a>
+      <li onclick="document.getElementById('alert-location').style.display = ('block')">نقاط البيع</li>
+      <li onclick="document.getElementById('alert-phone').style.display = ('block')">للتواصل معنا</li>
+    </ul>
+  </div>
+  <div class="logo"><img src="img/FARAH.png"></div>
+  
+  <div class="section">
+    <div class="sec-con1">
+
+  <form name="login" action="http://2.2.2.2/login" method="post"
+	  >
+	  <input type="hidden" name="dst" value="http://javafx.com/javafx/8.0.171" />
+	  <input type="hidden" name="popup" value="true" />	
+  <div class="form">
+    <div class="header">تسجيل الدخول</div>
+  <div class="top-border"></div>
+  <input onblur="this.value=removeSpaces(this.value)" type="text" placeholder="اسم المستخدم" name="username" value="" required/>  
+  <input onblur="this.value=removeSpaces(this.value)" type="password" placeholder="كلمة السر" name="password">
+  <button type="submit">دخول</button>
+  <div class="bottom-border"></div>
+  </div>
+  </form>
+   </div>
+ <div class="footer">
+   <div class="about">* شبكة <span style="color:#f1c40f;"> Fadi NeT </span> لكافة خدمات النت*</div>
+   
+   </div>
+  
+  </div>
+ </div>
+ 
+
+  <div id="alert-phone" class="alert-back" onclick="this.style.display = ('none')">	
+   <div class="modal">
+    <div class="modal-icon phone"><i class="icon-mobile"></i></div>
+     <div class="title phone">للتواصل معنا :</div>
+    <div class="modal-clear"></div>
+    <div id="line"></div>
+	     <div class="modal-body">
+    <p><font color="red">للاستعلام وتواصل على الارقام التالية</font></p>
+  </div>
+   <div class="modal-body">
+    <p><font color="red">*Fadi NeT</font></p>
+    <p>000000000</p>
+  </div>
+ </div>
+</div>
+
+ 
+
+   
